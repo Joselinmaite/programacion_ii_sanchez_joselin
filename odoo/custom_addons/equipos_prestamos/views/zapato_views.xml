@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="equipo_prestamos_zapato_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.zapato.view.list</field>
+        <field name="model">equipo.prestamos.zapato</field>
+        <field name="arch" type="xml">
+            <list string="Zapatos">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="precio"/>
+                <field name="stock"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_zapato_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.zapato.view.form</field>
+        <field name="model">equipo.prestamos.zapato</field>
+        <field name="arch" type="xml">
+            <form string="Zapato">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Nike Air"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                        </group>
+                        <group>
+                            <field name="precio"/>
+                            <field name="stock"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_zapato" model="ir.actions.act_window">
+        <field name="name">Zapatos</field>
+        <field name="res_model">equipo.prestamos.zapato</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_zapato"
+              name="Zapatos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_zapato"
+              sequence="20"/>
+
+</odoo>

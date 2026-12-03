@@ -2,7 +2,7 @@ from odoo import fields, models
 
 
 class Zapato(models.Model):
-    _name = 'equipo.zapato'
+    _name = 'equipo.prestamos.zapato'
     _description = 'Zapato'
 
     name = fields.Char(string='Nombre', required=True)
