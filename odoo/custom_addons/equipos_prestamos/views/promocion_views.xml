@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista para promoción -->
+    <record id="equipo_prestamos_promocion_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.promocion.view.list</field>
+        <field name="model">equipo.prestamos.promocion</field>
+        <field name="arch" type="xml">
+            <list string="Promociones">
+                <field name="codigo"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_promocion_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.promocion.view.form</field>
+        <field name="model">equipo.prestamos.promocion</field>
+        <field name="arch" type="xml">
+            <form string="Promoción">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Black Friday"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                        </group>
+                        <group>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_promocion" model="ir.actions.act_window">
+        <field name="name">Promociones</field>
+        <field name="res_model">equipo.prestamos.promocion</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera promoción para aplicarla a las ventas.
+            </p>
+            <p>
+                Una promoción es un descuento u oferta que puede aplicarse
+                a varias ventas de zapatos.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú hoja -->
+    <menuitem id="menu_equipo_prestamos_promocion"
+              name="Promociones"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_promocion"
+              sequence="40"/>
+
+</odoo>

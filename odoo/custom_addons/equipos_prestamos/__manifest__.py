@@ -29,6 +29,8 @@ Long description of module's purpose
         'views/zapato_views.xml',
         'views/etiqueta_views.xml',
         'views/prestamo_views.xml',
+        'views/promocion_views.xml',
+        'views/venta_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
