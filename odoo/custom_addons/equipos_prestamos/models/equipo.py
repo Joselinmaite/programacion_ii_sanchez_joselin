@@ -14,6 +14,7 @@ class Equipo(models.Model):
         ('proyector', 'Proyector'),
         ('camara', 'Cámara'),
         ('otro', 'Otro'),
+        ('impresora', 'Impresora'),
     ], string='Categoría')
     estado = fields.Selection([
         ('disponible', 'Disponible'),
@@ -25,3 +26,10 @@ class Equipo(models.Model):
     inverse_name='equipo_id',
     string='Historial de préstamos',
 )
+    marca_id = fields.Many2one(
+        comodel_name='equipo.prestamos.marca',
+        string='Marca',
+        required=True,
+        ondelete='restrict',
+        index=True,
+    )
