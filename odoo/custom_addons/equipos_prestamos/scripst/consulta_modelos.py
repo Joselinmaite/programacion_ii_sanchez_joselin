@@ -50,3 +50,55 @@ for prestamo in env['equipo.prestamos.prestamo'].browse(self.ids):
 
 #Ver el usuario conectado
 env.user.name
+
+#Consulta de grupos de usuarios
+env.ref('base.group_user')
+#Consulta de contexto
+env.context
+
+# sudo - privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+
+#Consultas
+Equipo.search([('estado' , '=','disponible')])
+Equipo.search([('estado' , '=','disponible'), ('name' , '=', 'nueva laptop')])
+Equipo.search([], order='name desc', limit=2, offset=0)
+for equipo in equipos:
+    print("Equipo nombre:", equipo.name)
+    print("Equipo codigo: ", equipo.codigo)
+ 
+Equipo nombre: MONITOR LG 32 PULGADAS
+Equipo codigo:  LG01
+Equipo nombre: MONITOR 24
+Equipo codigo:  MON24
+Equipo nombre: Laptop
+Equipo codigo:  ABC
+Equipo nombre: IMPRESORA LASER
+Equipo codigo:  IMP02
+Equipo.search_count([('estado', '=', 'mantenimiento')])
+Equipo.search_count([('estado', '=', 'disponible')])
+#Dominios de rango
+Equipo.search([('estado', '=', 'disponible')])
+Equipo.search([('estado', '!=', 'disponible')])
+Equipo.search([('estado', 'in', ['disponible', 'mantenimiento'])])
+
+
+
+equipos= Equipo.search_count([('id', '>=',3)])
+equipos= Equipo.search_count([('id', '>',3)])
+equipos= Equipo.search_count([('id', '<=',3)])
+equipos= Equipo.search_count([('id', '<',3)])
+
+equipos= Equipo.search(['|',('estado','=', 'disponible'),('categoria','=','impresora')])
+equipos= Equipo.search(['|',('estado','=', 'disponible'),('categoria','=','proyetor')])
+
+equipos= Equipo.search([('estado','=', 'disponible'),'|',('estado','=', 'disponible'),('categoria','=','impresora')])
+
+
+def dominio_equipos(categoria=None, solo_disponibles=False):
+    filtro=[]
+    if categoria:
+        filtro.append(('estado','=', 'impresora'))
+    if solo_disponibles:
+         filtro.append(('estado','=', 'disponible'))
+    return env['equipo.prestamos.equipo'].search(filtro)    
