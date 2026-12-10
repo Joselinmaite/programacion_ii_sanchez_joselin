@@ -101,4 +101,52 @@ def dominio_equipos(categoria=None, solo_disponibles=False):
         filtro.append(('estado','=', 'impresora'))
     if solo_disponibles:
          filtro.append(('estado','=', 'disponible'))
+ FEATURE-2026-2-10-ODOO-SHELL
     return env['equipo.prestamos.equipo'].search(filtro)    
+
+
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name':'Equipo de oficina ', 'codigo':'eq011', 'descripcion':'descripcion equipos de oficina'},{'name':'Mesas de oficina', 'codigo': 'mesas', 'descripcion':'mesas para la UTE'}])
+
+env.cr.commit()
+
+etiqueta=Etiqueta.browse(5)
+etiqueta.write({'name':'mesas de oficina updated'})
+
+#Actualizacion
+Equipo.search([('categoria','=','otro')]).write({'estado':'mantenimiento'})
+
+equipo= Equipo.browse(1)
+equipo.write({'name':'laptop ABC'})
+
+Promocion.search([('name','=','Navideña')]).write({'name':'Fin de año'})
+
+
+Etiqueta.create({
+     'name':'Monitor SAMNSUMG 55 PULGADAS', 
+     'codigo':'mon021',
+     'categoria':'otro',
+     'prestamos_ids':[
+          Command.create({'solicitante_id': 1'fecha_prestamo':'2026-12-01'}),
+        Command.create({'solicitante_id': 2 'fecha_prestamo':'2026-12-12'}),
+     ]
+    }
+)
+
+#borrar registros
+etiqueta_para_eliminar=Etiqueta.browse(8)
+
+etiqueta_para_eliminar.unlink()
+#BUscar registros
+Equipo.search_read([('estado', '=', 'disponible')],['name','codigo'])
+Etiqueta.browse(6).exists()
+
+env['equipo.prestamos.prestamo']._read_group(
+    domain=[],
+    groupby=['estado'],
+    aggregates=['id:count'],
+     
+)
+
+    return env['equipo.prestamos.equipo'].search(filtro)    
+main
