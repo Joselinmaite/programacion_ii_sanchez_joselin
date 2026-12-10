@@ -101,6 +101,7 @@ def dominio_equipos(categoria=None, solo_disponibles=False):
         filtro.append(('estado','=', 'impresora'))
     if solo_disponibles:
          filtro.append(('estado','=', 'disponible'))
+ FEATURE-2026-2-10-ODOO-SHELL
     return env['equipo.prestamos.equipo'].search(filtro)    
 
 
@@ -146,3 +147,6 @@ env['equipo.prestamos.prestamo']._read_group(
     aggregates=['id:count'],
      
 )
+
+    return env['equipo.prestamos.equipo'].search(filtro)    
+main
