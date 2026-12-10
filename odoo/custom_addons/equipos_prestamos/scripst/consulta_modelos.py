@@ -50,3 +50,99 @@ for prestamo in env['equipo.prestamos.prestamo'].browse(self.ids):
 
 #Ver el usuario conectado
 env.user.name
+
+#Consulta de grupos de usuarios
+env.ref('base.group_user')
+#Consulta de contexto
+env.context
+
+# sudo - privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+
+#Consultas
+Equipo.search([('estado' , '=','disponible')])
+Equipo.search([('estado' , '=','disponible'), ('name' , '=', 'nueva laptop')])
+Equipo.search([], order='name desc', limit=2, offset=0)
+for equipo in equipos:
+    print("Equipo nombre:", equipo.name)
+    print("Equipo codigo: ", equipo.codigo)
+ 
+Equipo nombre: MONITOR LG 32 PULGADAS
+Equipo codigo:  LG01
+Equipo nombre: MONITOR 24
+Equipo codigo:  MON24
+Equipo nombre: Laptop
+Equipo codigo:  ABC
+Equipo nombre: IMPRESORA LASER
+Equipo codigo:  IMP02
+Equipo.search_count([('estado', '=', 'mantenimiento')])
+Equipo.search_count([('estado', '=', 'disponible')])
+#Dominios de rango
+Equipo.search([('estado', '=', 'disponible')])
+Equipo.search([('estado', '!=', 'disponible')])
+Equipo.search([('estado', 'in', ['disponible', 'mantenimiento'])])
+
+
+
+equipos= Equipo.search_count([('id', '>=',3)])
+equipos= Equipo.search_count([('id', '>',3)])
+equipos= Equipo.search_count([('id', '<=',3)])
+equipos= Equipo.search_count([('id', '<',3)])
+
+equipos= Equipo.search(['|',('estado','=', 'disponible'),('categoria','=','impresora')])
+equipos= Equipo.search(['|',('estado','=', 'disponible'),('categoria','=','proyetor')])
+
+equipos= Equipo.search([('estado','=', 'disponible'),'|',('estado','=', 'disponible'),('categoria','=','impresora')])
+
+
+def dominio_equipos(categoria=None, solo_disponibles=False):
+    filtro=[]
+    if categoria:
+        filtro.append(('estado','=', 'impresora'))
+    if solo_disponibles:
+         filtro.append(('estado','=', 'disponible'))
+    return env['equipo.prestamos.equipo'].search(filtro)    
+
+
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name':'Equipo de oficina ', 'codigo':'eq011', 'descripcion':'descripcion equipos de oficina'},{'name':'Mesas de oficina', 'codigo': 'mesas', 'descripcion':'mesas para la UTE'}])
+
+env.cr.commit()
+
+etiqueta=Etiqueta.browse(5)
+etiqueta.write({'name':'mesas de oficina updated'})
+
+#Actualizacion
+Equipo.search([('categoria','=','otro')]).write({'estado':'mantenimiento'})
+
+equipo= Equipo.browse(1)
+equipo.write({'name':'laptop ABC'})
+
+Promocion.search([('name','=','Navideña')]).write({'name':'Fin de año'})
+
+
+Etiqueta.create({
+     'name':'Monitor SAMNSUMG 55 PULGADAS', 
+     'codigo':'mon021',
+     'categoria':'otro',
+     'prestamos_ids':[
+          Command.create({'solicitante_id': 1'fecha_prestamo':'2026-12-01'}),
+        Command.create({'solicitante_id': 2 'fecha_prestamo':'2026-12-12'}),
+     ]
+    }
+)
+
+#borrar registros
+etiqueta_para_eliminar=Etiqueta.browse(8)
+
+etiqueta_para_eliminar.unlink()
+#BUscar registros
+Equipo.search_read([('estado', '=', 'disponible')],['name','codigo'])
+Etiqueta.browse(6).exists()
+
+env['equipo.prestamos.prestamo']._read_group(
+    domain=[],
+    groupby=['estado'],
+    aggregates=['id:count'],
+     
+)
